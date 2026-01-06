@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yolculuk Planlayıcı</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#195de6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "surface-dark": "#1e232e", 
+                        "input-dark": "#2a2f3d",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl">
+<!-- Header -->
+<div class="flex items-center px-4 py-4 justify-between z-10">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Yolculuk Planlayıcı</h2>
+</div>
+<!-- Hero Section with Abstract Map -->
+<div class="px-4 pb-6">
+<div class="relative w-full h-40 rounded-2xl overflow-hidden bg-gradient-to-br from-primary/20 to-purple-500/20">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay" data-alt="Abstract blurry map background with bokeh lights suggesting city travel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfofrdaCrW6fJv8dUnBsXz1yNVZAwhkJFLsSkhC-MpYQfIMRsvP3itjwYFFkWHced-knECVhsidE16l_O-F8LmVFf02yluU76lqBahthw2eDur0ZlGbwCfyf_BFTYxgWkBjxPffYkzvbvT6-iuVATI_YQ5C6I-y1pMtQKochqEqN5XbZFdz0irz43ymJcYY1PNHfex-_2FAr39yL3yg_1koSRn8vLFXikW_zWsc-Wxkmimr5MkP36mOq3dD5sZL6ZymW_O0Frxp-l0"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+<p class="text-xs font-semibold uppercase tracking-wider text-primary dark:text-blue-300 mb-1">Rota Planlama</p>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Seyahatinizi<br/>Hesaplayın</h1>
+</div>
+</div>
+</div>
+<!-- Main Form Content -->
+<div class="flex flex-col gap-6 px-4 pb-24">
+<!-- Route Section -->
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-[20px]">map</span>
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Güzergah</h3>
+</div>
+<div class="relative flex flex-col gap-4">
+<!-- Dotted Line Connector -->
+<div class="absolute left-[26px] top-[40px] bottom-[40px] w-0.5 border-l-2 border-dashed border-slate-300 dark:border-slate-600 z-0"></div>
+<!-- From Input -->
+<div class="relative z-10">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 ml-1">Başlangıç Noktası</label>
+<div class="relative group">
+<div class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center size-8 rounded-full bg-slate-100 dark:bg-input-dark text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[18px]">trip_origin</span>
+</div>
+<select class="form-select w-full pl-12 pr-10 py-3.5 bg-slate-50 dark:bg-input-dark border-transparent focus:border-primary focus:ring-0 rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 transition-all cursor-pointer appearance-none">
+<option disabled="" selected="" value="">Şehir seçiniz</option>
+<option value="34">İstanbul</option>
+<option value="06">Ankara</option>
+<option value="35">İzmir</option>
+<option value="07">Antalya</option>
+<option value="16">Bursa</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- To Input -->
+<div class="relative z-10">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 ml-1">Varış Noktası</label>
+<div class="relative group">
+<div class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center size-8 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<select class="form-select w-full pl-12 pr-10 py-3.5 bg-slate-50 dark:bg-input-dark border-transparent focus:border-primary focus:ring-0 rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 transition-all cursor-pointer appearance-none">
+<option disabled="" selected="" value="">Şehir seçiniz</option>
+<option value="34">İstanbul</option>
+<option value="06">Ankara</option>
+<option value="35">İzmir</option>
+<option value="07">Antalya</option>
+<option value="16">Bursa</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Vehicle Stats Section -->
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-[20px]">directions_car</span>
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Araç Bilgileri</h3>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 ml-1 truncate">Tüketim (L/100km)</label>
+<div class="relative">
+<div class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">local_gas_station</span>
+</div>
+<input class="w-full pl-10 pr-3 py-3.5 bg-slate-50 dark:bg-input-dark border-transparent focus:border-primary focus:ring-0 rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400/60" placeholder="6.5" step="0.1" type="number"/>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 ml-1">Yakıt Fiyatı (TL)</label>
+<div class="relative">
+<div class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">currency_lira</span>
+</div>
+<input class="w-full pl-10 pr-3 py-3.5 bg-slate-50 dark:bg-input-dark border-transparent focus:border-primary focus:ring-0 rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400/60" placeholder="42.50" step="0.01" type="number"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 max-w-md mx-auto z-50">
+<button class="group w-full flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white font-bold py-4 px-6 rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined group-hover:animate-pulse">calculate</span>
+<span>Maliyet Hesapla</span>
+</button>
+</div>
+</div>
+</body></html>
